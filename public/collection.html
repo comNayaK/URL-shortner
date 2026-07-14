@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnapLink - Curated Links</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="/style.css?v=2.0">
+  <style>
+    /* Specific custom overrides for collection viewer page */
+    .collection-card {
+      max-width: 500px;
+      margin: 40px auto;
+      width: 100%;
+    }
+    .collection-header {
+      text-align: center;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--color-card-border);
+      padding-bottom: 18px;
+    }
+    .collection-header h1 {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 24px;
+      margin-bottom: 6px;
+    }
+    .collection-header .author {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+    }
+    .links-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .link-item {
+      display: flex;
+      align-items: center;
+      padding: 14px 18px;
+      background-color: #0c0c0e;
+      border: 1px solid var(--color-card-border);
+      border-radius: var(--radius-sm);
+      color: var(--color-text-primary);
+      text-decoration: none;
+      transition: all var(--transition-fast);
+      cursor: pointer;
+    }
+    .link-item:hover {
+      background-color: #18181b;
+      border-color: var(--color-card-hover-border);
+      transform: translateY(-1px);
+    }
+    .link-icon-box {
+      font-size: 16px;
+      width: 32px;
+      height: 32px;
+      background-color: #18181b;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-right: 14px;
+      color: var(--color-text-primary);
+      border: 1px solid var(--color-card-border);
+    }
+    .link-item:hover .link-icon-box {
+      background-color: #fff;
+      color: #000;
+      border-color: #fff;
+    }
+    .link-title {
+      font-weight: 600;
+      font-size: 14px;
+      flex-grow: 1;
+    }
+    .link-arrow {
+      font-size: 12px;
+      color: var(--color-text-muted);
+      transition: transform var(--transition-fast);
+    }
+    .link-item:hover .link-arrow {
+      transform: translateX(3px);
+      color: var(--color-text-primary);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Glowing Background -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <div class="app-container">
+
+    <!-- 1. Password Verification Gateway -->
+    <div id="password-gateway" class="card auth-card animate-slide-up hidden">
+      <div class="brand">
+        <div class="brand-logo">
+          <i class="fa-solid fa-lock"></i>
+        </div>
+        <h1 id="gateway-title">Protected Link</h1>
+        <p>This curation requires a password to access.</p>
+      </div>
+
+      <form id="gateway-form" onsubmit="submitPassword(event)">
+        <div class="input-group">
+          <label for="gateway-password">Enter Password</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-key"></i>
+            <input type="password" id="gateway-password" placeholder="••••••••" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">
+          <span class="btn-text">Unlock Curation</span>
+          <span class="btn-spinner hidden"><i class="fa-solid fa-circle-notch fa-spin"></i></span>
+        </button>
+      </form>
+      <div id="gateway-error" class="alert alert-error hidden"></div>
+    </div>
+
+    <!-- 2. Collections Display Grid -->
+    <div id="collection-display" class="card collection-card animate-slide-up hidden">
+      <div class="collection-header">
+        <h1 id="collection-title">Collection</h1>
+        <div class="author"><i class="fa-regular fa-circle-user"></i> Curated by <span id="collection-author">@user</span></div>
+      </div>
+
+      <div id="links-grid" class="links-grid">
+        <!-- Dynamically loaded link items -->
+      </div>
+    </div>
+
+    <!-- 3. Spinner Loader State -->
+    <div id="viewer-loading" class="empty-state">
+      <i class="fa-solid fa-circle-notch fa-spin spinner-large"></i>
+      <p>Resolving SnapLink...</p>
+    </div>
+
+  </div>
+
+  <script src="/collection.js?v=2.0"></script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SnapLink - Premium URL Curation Hub</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="/style.css?v=2.0">
+</head>
+<body>
+
+  <!-- Dynamic Glowing Background -->
+  <div class="bg-glow bg-glow-1"></div>
+  <div class="bg-glow bg-glow-2"></div>
+
+  <!-- Main App Wrapper -->
+  <div class="app-container">
+
+    <!-- 1. Authentication View -->
+    <div id="auth-view" class="card auth-card animate-slide-up">
+      <div class="brand">
+        <div class="brand-logo">
+          <i class="fa-solid fa-scissors"></i>
+        </div>
+        <h1>SnapLink</h1>
+        <p>Shorten. Share. Track.</p>
+      </div>
+
+      <!-- Auth Tabs -->
+      <div class="tabs">
+        <button id="tab-login" class="tab-btn active">Sign In</button>
+        <button id="tab-signup" class="tab-btn">Sign Up</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="login-form" class="auth-form active">
+        <div class="input-group">
+          <label for="login-email">Email Address</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-envelope"></i>
+            <input type="email" id="login-email" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="login-password">Password</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="login-password" placeholder="••••••••" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">
+          <span class="btn-text">Sign In</span>
+          <span class="btn-spinner hidden"><i class="fa-solid fa-circle-notch fa-spin"></i></span>
+        </button>
+      </form>
+
+      <!-- Signup Form -->
+      <form id="signup-form" class="auth-form">
+        <div class="input-group">
+          <label for="signup-username">Username</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-user"></i>
+            <input type="text" id="signup-username" placeholder="testuser" required>
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="signup-email">Email Address</label>
+          <div class="input-wrapper">
+            <i class="fa-regular fa-envelope"></i>
+            <input type="email" id="signup-email" placeholder="you@example.com" required>
+          </div>
+        </div>
+        <div class="input-group">
+          <label for="signup-password">Password</label>
+          <div class="input-wrapper">
+            <i class="fa-solid fa-lock"></i>
+            <input type="password" id="signup-password" placeholder="••••••••" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-block">
+          <span class="btn-text">Create Account</span>
+          <span class="btn-spinner hidden"><i class="fa-solid fa-circle-notch fa-spin"></i></span>
+        </button>
+      </form>
+
+      <div id="auth-error" class="alert alert-error hidden"></div>
+    </div>
+
+    <!-- 2. Dashboard View -->
+    <div id="dashboard-view" class="dashboard-layout hidden">
+      <!-- Navbar / Header -->
+      <header class="header card animate-fade-in">
+        <div class="brand-horizontal">
+          <div class="brand-logo-small">
+            <i class="fa-solid fa-scissors"></i>
+          </div>
+          <h2>SnapLink</h2>
+        </div>
+        <div class="user-meta">
+          <span class="welcome-msg"><i class="fa-regular fa-circle-user"></i> <span id="user-display">User</span></span>
+          <button id="btn-logout" class="btn btn-outline btn-sm">
+            <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+          </button>
+        </div>
+      </header>
+
+      <!-- Shortener Section -->
+      <section class="shortener-section card animate-slide-up">
+        <h3>Create Link / Collection</h3>
+        <form id="shorten-form">
+          <div class="input-row-group" style="display: flex; gap: 15px; margin-bottom: 15px;">
+            <div class="input-group flex-grow">
+              <label for="link-type">Link Type</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-list-check"></i>
+                <select id="link-type">
+                  <option value="single">Single Link Redirect</option>
+                  <option value="collection">Collection Bundle (Multi-Link)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <!-- Single Link Destination (only active for Single Link) -->
+          <div id="single-link-group" class="input-group animate-fade-in" style="margin-bottom: 15px;">
+            <label for="long-url">Destination URL</label>
+            <div class="input-wrapper">
+              <i class="fa-solid fa-link"></i>
+              <input type="url" id="long-url" placeholder="Paste your long link here (e.g. https://www.example.com/...)" required>
+            </div>
+          </div>
+
+          <!-- Collection Links Builder (only active for Collection Bundle) -->
+          <div id="collection-links-builder" class="hidden animate-fade-in" style="margin-bottom: 15px;">
+            <div class="section-header" style="margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center;">
+              <h4 style="margin: 0; color: var(--color-text-secondary);">Bundle Links (1 to 50)</h4>
+              <button type="button" id="btn-add-bundle-link" class="btn btn-outline btn-sm">
+                <i class="fa-solid fa-plus"></i> Add Link
+              </button>
+            </div>
+            <div id="bundle-links-list" style="display: flex; flex-direction: column; gap: 10px;">
+              <!-- Dynamic link row items will be appended here -->
+            </div>
+          </div>
+
+          <!-- Custom Settings (Alias, Access level, Password) -->
+          <div class="input-row-group" style="display: flex; gap: 15px; flex-wrap: wrap; margin-bottom: 20px;">
+            <div class="input-group flex-grow" style="min-width: 200px;">
+              <label for="custom-alias">Custom Alias (Optional)</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-signature"></i>
+                <input type="text" id="custom-alias" placeholder="e.g. portfolio">
+              </div>
+            </div>
+            <div class="input-group flex-grow" style="min-width: 200px;">
+              <label for="access-level">Access Rule</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-shield-halved"></i>
+                <select id="access-level">
+                  <option value="public">Public (Anyone)</option>
+                  <option value="private">Private (Only Me)</option>
+                  <option value="password">Password Protected</option>
+                </select>
+              </div>
+            </div>
+            <div id="password-input-group" class="input-group flex-grow hidden animate-fade-in" style="min-width: 200px;">
+              <label for="link-password">Access Password</label>
+              <div class="input-wrapper">
+                <i class="fa-solid fa-key"></i>
+                <input type="password" id="link-password" placeholder="Min 8 characters">
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-block">
+            <span class="btn-text"><i class="fa-solid fa-magic-wand-sparkles"></i> Create Link</span>
+            <span class="btn-spinner hidden"><i class="fa-solid fa-circle-notch fa-spin"></i></span>
+          </button>
+        </form>
+        <div id="shorten-error" class="alert alert-error hidden"></div>
+        <div id="shorten-success" class="alert alert-success hidden"></div>
+      </section>
+
+      <!-- Link List Section -->
+      <section class="links-section card animate-slide-up-delay">
+        <div class="section-header">
+          <h3><i class="fa-solid fa-list-ul"></i> My Shortened Links</h3>
+          <button id="btn-refresh" class="btn btn-icon" title="Refresh List">
+            <i class="fa-solid fa-rotate-right" id="refresh-icon"></i>
+          </button>
+        </div>
+
+        <div id="links-container" class="links-container">
+          <!-- Loading State -->
+          <div id="links-loading" class="empty-state">
+            <i class="fa-solid fa-circle-notch fa-spin spinner-large"></i>
+            <p>Fetching your links...</p>
+          </div>
+
+          <!-- Empty State -->
+          <div id="links-empty" class="empty-state hidden">
+            <i class="fa-regular fa-folder-open"></i>
+            <p>No links shortened yet. Make your first link above!</p>
+          </div>
+
+          <!-- Links Table Grid -->
+          <div id="links-table-wrapper" class="table-wrapper hidden">
+            <table class="links-table">
+              <thead>
+                <tr>
+                  <th>Destination / Curation</th>
+                  <th>Shortened URL</th>
+                  <th class="text-center">Clicks</th>
+                  <th>Created</th>
+                  <th class="text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="links-list">
+                <!-- Dynamically loaded -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+
+  </div>
+
+  <!-- Clipboard Toast Alert -->
+  <div id="toast" class="toast hidden">
+    <i class="fa-regular fa-circle-check"></i> Copied to clipboard!
+  </div>
+
+  <script src="/app.js?v=2.0"></script>
+</body>
+</html>
